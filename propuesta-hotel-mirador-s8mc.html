@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesta · Asistente de IA para Hotel Mirador</title>
+  <meta name="description" content="Propuesta de implantación de un asistente de inteligencia artificial para gestionar reservas y responder consultas en Hotel Mirador.">
+  <style>
+    :root {
+      --azul: #0f3d5c;
+      --azul-claro: #1d6fa5;
+      --arena: #f4ede2;
+      --dorado: #c9a24b;
+      --dorado-oscuro: #a8842f;
+      --texto: #21303a;
+      --gris: #5c6b74;
+      --blanco: #ffffff;
+      --sombra: 0 18px 45px rgba(15, 61, 92, 0.12);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--texto);
+      background: var(--arena);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .contenedor { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { line-height: 1.2; font-weight: 700; color: var(--azul); }
+    a { color: inherit; text-decoration: none; }
+
+    /* Encabezado */
+    header {
+      background: linear-gradient(135deg, #0f3d5c 0%, #1d6fa5 100%);
+      color: var(--blanco);
+      padding: 90px 0 110px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 70px;
+      background: var(--arena);
+      clip-path: polygon(0 100%, 100% 100%, 100% 0);
+    }
+    .marca { font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; color: var(--dorado); font-weight: 600; }
+    header h1 { color: var(--blanco); font-size: clamp(2rem, 5vw, 3.3rem); margin: 18px 0 20px; max-width: 780px; }
+    header p.lead { font-size: clamp(1.05rem, 2.2vw, 1.35rem); max-width: 640px; color: rgba(255,255,255,0.9); }
+    .hero-cta { margin-top: 38px; display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 15px 32px; border-radius: 40px; font-weight: 600;
+      font-size: 1rem; transition: transform .2s ease, box-shadow .2s ease; cursor: pointer;
+    }
+    .btn-primario { background: var(--dorado); color: var(--azul); box-shadow: 0 10px 25px rgba(201,162,75,.35); }
+    .btn-primario:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(201,162,75,.45); }
+    .btn-secundario { border: 2px solid rgba(255,255,255,.55); color: var(--blanco); }
+    .btn-secundario:hover { background: rgba(255,255,255,.12); }
+
+    /* Secciones */
+    section { padding: 72px 0; }
+    .seccion-titulo { text-align: center; max-width: 680px; margin: 0 auto 52px; }
+    .seccion-titulo span { color: var(--dorado-oscuro); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem; }
+    .seccion-titulo h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); margin-top: 10px; }
+    .seccion-titulo p { color: var(--gris); margin-top: 14px; font-size: 1.08rem; }
+
+    /* Problema */
+    .reto { background: var(--blanco); }
+    .reto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+    .reto-item { padding: 30px; border-radius: 16px; background: var(--arena); }
+    .reto-item h3 { font-size: 1.15rem; margin-bottom: 10px; }
+    .reto-item p { color: var(--gris); font-size: 0.98rem; }
+
+    /* Solución / características */
+    .caract-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 26px; }
+    .caract-card {
+      background: var(--blanco); border-radius: 18px; padding: 34px 30px; box-shadow: var(--sombra);
+      border-top: 4px solid var(--dorado); transition: transform .25s ease;
+    }
+    .caract-card:hover { transform: translateY(-6px); }
+    .caract-icono {
+      width: 54px; height: 54px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #1d6fa5, #0f3d5c); margin-bottom: 20px; font-size: 1.6rem;
+    }
+    .caract-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+    .caract-card p { color: var(--gris); font-size: 0.98rem; }
+
+    /* Cómo funciona */
+    .pasos { background: var(--blanco); }
+    .pasos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; counter-reset: paso; }
+    .paso { position: relative; padding-left: 62px; }
+    .paso::before {
+      counter-increment: paso; content: counter(paso);
+      position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%;
+      background: var(--azul); color: var(--blanco); display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.1rem;
+    }
+    .paso h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .paso p { color: var(--gris); font-size: 0.96rem; }
+
+    /* Beneficios lista */
+    .beneficios { background: linear-gradient(135deg, #0f3d5c 0%, #143f5e 100%); color: var(--blanco); }
+    .beneficios .seccion-titulo h2, .beneficios .seccion-titulo span { color: var(--dorado); }
+    .ben-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px 34px; max-width: 860px; margin: 0 auto; }
+    .ben-item { display: flex; gap: 14px; align-items: flex-start; }
+    .ben-item .check {
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--dorado); color: var(--azul);
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem;
+    }
+    .ben-item p { color: rgba(255,255,255,.9); }
+    .ben-item strong { color: var(--blanco); }
+
+    /* Precios */
+    .precios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; max-width: 780px; margin: 0 auto; }
+    .precio-card { background: var(--blanco); border-radius: 20px; padding: 40px 34px; box-shadow: var(--sombra); text-align: center; border: 1px solid rgba(15,61,92,.08); }
+    .precio-card .etiqueta { color: var(--dorado-oscuro); font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.8rem; }
+    .precio-card .cifra { font-size: 3rem; font-weight: 700; color: var(--azul); margin: 12px 0 4px; }
+    .precio-card .cifra span { font-size: 1.1rem; font-weight: 500; color: var(--gris); }
+    .precio-card .detalle { color: var(--gris); font-size: 0.96rem; margin-top: 10px; }
+    .precio-destacado { border: 2px solid var(--dorado); position: relative; }
+    .precio-destacado::before {
+      content: "Cuota mensual"; position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--dorado); color: var(--azul); padding: 5px 18px; border-radius: 20px; font-size: 0.78rem; font-weight: 700;
+    }
+    .precio-nota { text-align: center; color: var(--gris); margin-top: 34px; font-size: 0.95rem; }
+
+    /* CTA final */
+    .cta-final { background: var(--blanco); text-align: center; }
+    .cta-caja {
+      background: linear-gradient(135deg, #0f3d5c 0%, #1d6fa5 100%); color: var(--blanco);
+      border-radius: 24px; padding: 60px 40px; box-shadow: var(--sombra);
+    }
+    .cta-caja h2 { color: var(--blanco); font-size: clamp(1.6rem, 3.5vw, 2.3rem); }
+    .cta-caja p { color: rgba(255,255,255,.9); max-width: 560px; margin: 16px auto 30px; font-size: 1.08rem; }
+
+    /* Pie */
+    footer { background: #0b2d43; color: rgba(255,255,255,.7); padding: 40px 0; text-align: center; font-size: 0.9rem; }
+    footer strong { color: var(--dorado); }
+    footer .marca-pie { font-size: 1.1rem; color: var(--blanco); font-weight: 700; margin-bottom: 6px; }
+
+    @media (max-width: 600px) {
+      header { padding: 60px 0 90px; }
+      section { padding: 54px 0; }
+      .cta-caja { padding: 44px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="contenedor">
+      <p class="marca">Propuesta de colaboración · Agencia de IA</p>
+      <h1>Un asistente de inteligencia artificial para Hotel Mirador</h1>
+      <p class="lead">Gestiona reservas y responde a las consultas de tus huéspedes de forma automática, 24 horas al día, sin sobrecargar a tu equipo de recepción.</p>
+      <div class="hero-cta">
+        <a href="#precios" class="btn btn-primario">Ver la propuesta</a>
+        <a href="#solucion" class="btn btn-secundario">Cómo funciona</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="reto">
+    <div class="contenedor">
+      <div class="seccion-titulo">
+        <span>El reto</span>
+        <h2>Cada consulta sin responder es una reserva que se enfría</h2>
+        <p>Los huéspedes esperan respuestas inmediatas a cualquier hora. La recepción no puede estar en todo, y las llamadas y correos fuera de horario se pierden.</p>
+      </div>
+      <div class="reto-grid">
+        <div class="reto-item">
+          <h3>Consultas a deshora</h3>
+          <p>La mayoría de las dudas sobre disponibilidad, precios o servicios llegan por la tarde-noche, cuando el equipo ya no está disponible para responder.</p>
+        </div>
+        <div class="reto-item">
+          <h3>Recepción saturada</h3>
+          <p>Atender el teléfono, el correo y el mostrador a la vez multiplica los tiempos de espera y resta atención al huésped que ya está en el hotel.</p>
+        </div>
+        <div class="reto-item">
+          <h3>Reservas que se escapan</h3>
+          <p>Cuando la respuesta tarda horas, el cliente ya ha reservado en otro alojamiento. La inmediatez es lo que cierra la reserva.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="solucion">
+    <div class="contenedor">
+      <div class="seccion-titulo">
+        <span>La solución</span>
+        <h2>Un asistente que atiende, informa y reserva por ti</h2>
+        <p>Integramos un asistente de IA en los canales de Hotel Mirador para que ningún huésped se quede sin respuesta.</p>
+      </div>
+      <div class="caract-grid">
+        <div class="caract-card">
+          <div class="caract-icono">🗓️</div>
+          <h3>Gestión de reservas</h3>
+          <p>Consulta disponibilidad, informa de tarifas y guía al huésped en el proceso de reserva de principio a fin, sin intervención manual.</p>
+        </div>
+        <div class="caract-card">
+          <div class="caract-icono">💬</div>
+          <h3>Respuestas a consultas</h3>
+          <p>Resuelve al instante las preguntas frecuentes: horarios, servicios, ubicación, parking, mascotas, desayuno o política de cancelación.</p>
+        </div>
+        <div class="caract-card">
+          <div class="caract-icono">🌙</div>
+          <h3>Disponible 24/7</h3>
+          <p>Atiende de día y de noche, todos los días del año, incluso cuando la recepción está cerrada o el equipo atiende a otros huéspedes.</p>
+        </div>
+        <div class="caract-card">
+          <div class="caract-icono">🌍</div>
+          <h3>Varios idiomas</h3>
+          <p>Conversa con cada huésped en su idioma, ampliando el alcance del hotel a clientes internacionales sin esfuerzo añadido.</p>
+        </div>
+        <div class="caract-card">
+          <div class="caract-icono">🤝</div>
+          <h3>Traspaso al equipo</h3>
+          <p>Cuando una petición requiere un toque humano, deriva la conversación a recepción con todo el contexto ya recogido.</p>
+        </div>
+        <div class="caract-card">
+          <div class="caract-icono">📊</div>
+          <h3>Informes de actividad</h3>
+          <p>Conoce qué preguntan tus huéspedes y en qué momentos, para tomar decisiones basadas en datos reales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pasos">
+    <div class="contenedor">
+      <div class="seccion-titulo">
+        <span>Puesta en marcha</span>
+        <h2>De la idea al asistente funcionando en pocos pasos</h2>
+      </div>
+      <div class="pasos-grid">
+        <div class="paso">
+          <h3>Análisis</h3>
+          <p>Estudiamos las consultas habituales del hotel y definimos el tono y la información que debe manejar el asistente.</p>
+        </div>
+        <div class="paso">
+          <h3>Configuración</h3>
+          <p>Entrenamos el asistente con los datos de Hotel Mirador: servicios, tarifas, políticas y respuestas a medida.</p>
+        </div>
+        <div class="paso">
+          <h3>Integración</h3>
+          <p>Lo conectamos a los canales del hotel y realizamos pruebas reales antes de abrirlo a los huéspedes.</p>
+        </div>
+        <div class="paso">
+          <h3>Seguimiento</h3>
+          <p>Ajustamos y mejoramos el asistente mes a mes con la información recogida en las conversaciones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="beneficios">
+    <div class="contenedor">
+      <div class="seccion-titulo">
+        <span>Beneficios</span>
+        <h2>Lo que gana Hotel Mirador</h2>
+      </div>
+      <div class="ben-lista">
+        <div class="ben-item"><span class="check">✓</span><p><strong>Más reservas directas</strong> al responder en el momento en que el huésped decide.</p></div>
+        <div class="ben-item"><span class="check">✓</span><p><strong>Recepción liberada</strong> de las preguntas repetitivas del día a día.</p></div>
+        <div class="ben-item"><span class="check">✓</span><p><strong>Atención constante</strong>, también fuera del horario del hotel.</p></div>
+        <div class="ben-item"><span class="check">✓</span><p><strong>Mejor experiencia</strong> para el huésped, con respuestas rápidas y claras.</p></div>
+        <div class="ben-item"><span class="check">✓</span><p><strong>Alcance internacional</strong> gracias a la atención multiidioma.</p></div>
+        <div class="ben-item"><span class="check">✓</span><p><strong>Decisiones informadas</strong> con datos sobre lo que buscan tus clientes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="precios">
+    <div class="contenedor">
+      <div class="seccion-titulo">
+        <span>Inversión</span>
+        <h2>Una propuesta clara y sin sorpresas</h2>
+        <p>Un pago único de puesta en marcha y una cuota mensual que incluye mantenimiento, mejoras y soporte.</p>
+      </div>
+      <div class="precios-grid">
+        <div class="precio-card">
+          <p class="etiqueta">Implantación</p>
+          <p class="cifra">1.500 €<span> pago único</span></p>
+          <p class="detalle">Análisis, configuración, entrenamiento con los datos del hotel e integración completa del asistente en tus canales.</p>
+        </div>
+        <div class="precio-card precio-destacado">
+          <p class="etiqueta">Servicio mensual</p>
+          <p class="cifra">250 €<span> / mes</span></p>
+          <p class="detalle">Alojamiento del asistente, mantenimiento, actualizaciones, mejoras continuas y soporte para el equipo del hotel.</p>
+        </div>
+      </div>
+      <p class="precio-nota">Precios sin IVA. Sin permanencia: puedes revisar la colaboración cuando lo necesites.</p>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <div class="contenedor">
+      <div class="cta-caja">
+        <h2>¿Damos el primer paso con Hotel Mirador?</h2>
+        <p>Podemos tener el asistente funcionando en pocas semanas y empezar a responder a tus huéspedes desde el primer día.</p>
+        <a href="mailto:hola@agenciadeia.com?subject=Propuesta%20asistente%20de%20IA%20-%20Hotel%20Mirador" class="btn btn-primario">Reservar una reunión</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="contenedor">
+      <p class="marca-pie">Agencia de IA</p>
+      <p>Propuesta preparada para <strong>Hotel Mirador</strong> · Asistente de inteligencia artificial para reservas y consultas.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
