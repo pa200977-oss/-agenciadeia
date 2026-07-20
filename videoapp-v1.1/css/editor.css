@@ -1,0 +1,282 @@
+:root {
+  --bg: #0b0f1a;
+  --bg-soft: #111827;
+  --bg-panel: #151c2c;
+  --line: #232c40;
+  --text: #e8ecf5;
+  --text-dim: #8b95ab;
+  --accent: #2dd4a7;
+  --accent-warm: #f2b705;
+  --danger: #f26d6d;
+  --clip: #1e3a5f;
+  --clip-border: #3b6ea5;
+  --sub: #3d2f63;
+  --sub-border: #7c5cd6;
+  font-size: 15px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Topbar ───────────────────────────── */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.55rem 1rem;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: baseline; gap: 0.5rem; }
+.brand-name { color: var(--accent); font-weight: 700; letter-spacing: 0.08em; font-size: 0.85rem; }
+.brand-version { color: var(--text); font-weight: 800; font-size: 1.05rem; }
+.topbar-actions { margin-left: auto; display: flex; gap: 0.45rem; flex-wrap: wrap; }
+
+.btn {
+  background: var(--bg-panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 0.42rem 0.8rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-ia { border-color: #2a4a44; color: var(--accent); }
+.btn-primary { background: var(--accent); color: #06251c; font-weight: 700; border-color: var(--accent); }
+.btn-danger { color: var(--danger); }
+
+/* ── Workspace ───────────────────────── */
+.workspace { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+
+.preview-zone { flex: 1; display: flex; min-height: 0; }
+
+.player-wrap {
+  flex: 1;
+  position: relative;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+#video { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; }
+
+.subtitle-overlay {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 82%;
+  text-align: center;
+  font-size: clamp(0.9rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+  background: rgba(0,0,0,0.45);
+  padding: 0.2em 0.6em;
+  border-radius: 6px;
+  pointer-events: none;
+  white-space: pre-wrap;
+}
+.subtitle-overlay:empty { display: none; }
+
+.drop-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--text-dim);
+  border: 2px dashed var(--line);
+  margin: 1.2rem;
+  border-radius: 14px;
+}
+.drop-hint.dragover { border-color: var(--accent); color: var(--accent); }
+.drop-title { font-size: 1.25rem; font-weight: 700; }
+.drop-sub { font-size: 0.85rem; }
+.hidden { display: none !important; }
+
+/* ── Side panel (Cortes IA / Transcripción / Ajustes) ── */
+.side-panel {
+  width: 340px;
+  background: var(--bg-panel);
+  border-left: 1px solid var(--line);
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.side-panel h2 { font-size: 1rem; color: var(--accent); display: flex; justify-content: space-between; align-items: center; }
+.side-panel h2 .close-panel { cursor: pointer; color: var(--text-dim); font-size: 1.1rem; background: none; border: none; }
+.side-panel label { font-size: 0.78rem; color: var(--text-dim); display: block; margin-bottom: 0.2rem; }
+.side-panel input[type="text"], .side-panel input[type="password"],
+.side-panel input[type="number"], .side-panel textarea, .side-panel select {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 0.4rem 0.55rem;
+  font-size: 0.85rem;
+  font-family: inherit;
+}
+.side-panel textarea { resize: vertical; min-height: 4.5em; }
+.field { margin-bottom: 0.35rem; }
+.hint { font-size: 0.72rem; color: var(--text-dim); line-height: 1.4; }
+
+.cut-list { display: flex; flex-direction: column; gap: 0.4rem; }
+.cut-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.8rem;
+}
+.cut-item .cut-kind { font-size: 0.68rem; padding: 0.1em 0.5em; border-radius: 99px; font-weight: 700; }
+.cut-item .kind-silencio { background: #1c3350; color: #7db4ea; }
+.cut-item .kind-muletilla { background: #472f1c; color: var(--accent-warm); }
+.cut-item .cut-time { color: var(--text-dim); margin-left: auto; white-space: nowrap; }
+.cut-item input[type="checkbox"] { accent-color: var(--accent); }
+
+/* ── Transport ───────────────────────── */
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1rem;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.btn-transport { padding: 0.35rem 0.7rem; font-size: 0.82rem; }
+.timecode { font-family: "Cascadia Code", "Fira Mono", monospace; font-size: 0.85rem; color: var(--accent); margin-left: 0.6rem; }
+.transport-spacer { flex: 1; }
+.zoom-label { font-size: 0.72rem; color: var(--text-dim); }
+
+/* ── Timeline ────────────────────────── */
+.timeline { height: 230px; display: flex; background: var(--bg-soft); }
+.track-labels {
+  width: 110px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.track-label {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  padding: 0 0.7rem;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.ruler-label { height: 28px; }
+.track-labels .track-label:nth-child(2) { height: 64px; }
+.track-labels .track-label:nth-child(3) { height: 50px; }
+.track-labels .track-label:nth-child(4) { height: 60px; }
+
+.timeline-scroll { flex: 1; overflow-x: auto; overflow-y: hidden; position: relative; }
+.timeline-content { position: relative; height: 100%; min-width: 100%; }
+
+.track { position: relative; border-bottom: 1px solid var(--line); }
+.ruler { height: 28px; cursor: pointer; }
+.ruler .tick {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-left: 1px solid var(--line);
+  font-size: 0.62rem;
+  color: var(--text-dim);
+  padding-left: 3px;
+  user-select: none;
+}
+.track-video { height: 64px; }
+.track-subs { height: 50px; }
+.track-audio { height: 60px; }
+#waveform { position: absolute; top: 0; left: 0; height: 100%; }
+
+.clip {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  background: var(--clip);
+  border: 1px solid var(--clip-border);
+  border-radius: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  font-size: 0.68rem;
+  color: #a9c7e8;
+  padding: 3px 6px;
+  user-select: none;
+}
+.clip.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+
+.subclip {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  background: var(--sub);
+  border: 1px solid var(--sub-border);
+  border-radius: 5px;
+  cursor: pointer;
+  overflow: hidden;
+  font-size: 0.66rem;
+  color: #cdbdf5;
+  padding: 2px 5px;
+  user-select: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.subclip.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+
+.playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 2px solid var(--accent-warm);
+  pointer-events: none;
+  z-index: 5;
+}
+.playhead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -6px;
+  border: 5px solid transparent;
+  border-top-color: var(--accent-warm);
+}
+
+/* ── Status bar ──────────────────────── */
+.statusbar {
+  padding: 0.3rem 1rem;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+}
+.statusbar .ok { color: var(--accent); }
+.statusbar .err { color: var(--danger); }
+
+@media (max-width: 760px) {
+  .side-panel { position: absolute; right: 0; top: 0; bottom: 0; z-index: 20; width: min(340px, 90vw); }
+  .track-labels { width: 78px; }
+}

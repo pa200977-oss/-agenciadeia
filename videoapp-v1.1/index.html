@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VideoApp Editor V1.1 · Comunidad Creaitiva</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎬</text></svg>" />
+<link rel="stylesheet" href="css/editor.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-name">VIDEOAPP EDITOR</span>
+    <span class="brand-version">V1.1</span>
+  </div>
+  <div class="topbar-actions">
+    <button id="btn-open" class="btn">📂 Abrir vídeo</button>
+    <button id="btn-transcribe" class="btn btn-ia" disabled>🎙 Transcripción IA</button>
+    <button id="btn-cuts" class="btn btn-ia" disabled>✂️ Cortes IA</button>
+    <button id="btn-export-srt" class="btn" disabled>⬇ SRT</button>
+    <button id="btn-save-project" class="btn" disabled>💾 Proyecto</button>
+    <button id="btn-settings" class="btn">⚙ Ajustes</button>
+  </div>
+  <input type="file" id="file-input" accept="video/*,audio/*" hidden />
+  <input type="file" id="project-input" accept=".json" hidden />
+</header>
+
+<main class="workspace">
+  <section class="preview-zone">
+    <div class="player-wrap">
+      <video id="video" playsinline></video>
+      <div id="subtitle-overlay" class="subtitle-overlay"></div>
+      <div id="drop-hint" class="drop-hint">
+        <p class="drop-title">Arrastra un vídeo aquí</p>
+        <p class="drop-sub">o usa «Abrir vídeo» · el archivo no sale de tu equipo salvo que uses la IA</p>
+      </div>
+    </div>
+    <aside id="side-panel" class="side-panel hidden"></aside>
+  </section>
+
+  <section class="transport">
+    <button id="btn-play" class="btn btn-transport" disabled>▶</button>
+    <button id="btn-split" class="btn btn-transport" disabled title="Dividir clip en el cursor (S)">✂ Split</button>
+    <button id="btn-delete" class="btn btn-transport" disabled title="Eliminar clip seleccionado (Supr)">🗑 Eliminar</button>
+    <button id="btn-undo" class="btn btn-transport" disabled title="Deshacer (Ctrl+Z)">↩ Deshacer</button>
+    <button id="btn-redo" class="btn btn-transport" disabled title="Rehacer (Ctrl+Shift+Z)">↪ Rehacer</button>
+    <span id="timecode" class="timecode">00:00.00 / 00:00.00</span>
+    <span class="transport-spacer"></span>
+    <button id="btn-zoom-out" class="btn btn-transport" disabled>−</button>
+    <span class="zoom-label">zoom</span>
+    <button id="btn-zoom-in" class="btn btn-transport" disabled>+</button>
+  </section>
+
+  <section id="timeline" class="timeline">
+    <div class="track-labels">
+      <div class="track-label ruler-label">⏱</div>
+      <div class="track-label">Vídeo</div>
+      <div class="track-label">Subtítulos IA</div>
+      <div class="track-label">Audio</div>
+    </div>
+    <div id="timeline-scroll" class="timeline-scroll">
+      <div id="timeline-content" class="timeline-content">
+        <div id="ruler" class="ruler track"></div>
+        <div id="track-video" class="track track-video"></div>
+        <div id="track-subs" class="track track-subs"></div>
+        <div id="track-audio" class="track track-audio"><canvas id="waveform"></canvas></div>
+        <div id="playhead" class="playhead"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="statusbar"><span id="status">Listo. Abre un vídeo para empezar.</span></footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
